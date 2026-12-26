@@ -8,13 +8,16 @@ osname=$(uname -s)
 if [ "$osname" = "FreeBSD" ]; then
 	sudo pkg install bat dfc exa fzf most mutt ripgrep vim zsh ydiff
 fi
+if [ "$osname" = "Linux" ] && [ -f "/etc/debian_version" ]; then
+	sudo apt install bat dfc exa fzf most mutt ripgrep vim zsh
+fi
 
 cd "$HOME"
 for config in conkyrc mostrc muttrc vimrc zshrc; do
 	[ -e .$config ] || ln -sv "$confdir/$config" .$config
 done
 
-if ! which git >/dev/null; then
+if ! which -s git; then
 	echo "Git not found, skipping Vundle VIM plugin install."
 	exit
 fi
