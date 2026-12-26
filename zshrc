@@ -58,7 +58,7 @@ freebsd*)
 	;;
 
 linux*)
-	if [ "$VENDOR" = "debian" -o "$VENDOR" = "ubuntu" ]; then
+	if [ -f "/etc/debian_version" ]; then
 		apt() {
 			[ $UID -ne 0 ] && SUDO="sudo"
 			case $1 in
@@ -82,7 +82,7 @@ linux*)
 	;;
 
 *)
-	echo "Unsupported platform: $OSTYPE-$VENDOR" ;;
+	echo "Unsupported platform: $OSTYPE" ;;
 esac
 
 [ -d "${HOME}/bin" ] && PATH="${PATH}:${HOME}/bin"
